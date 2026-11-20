@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<?php 
-  require_once '../classes/Editora.php';
-  $editora = new Editora();
-  if(isset($_POST['nome_editora'])){
-      $editoras = $editora->obter_id($_POST['nome_editora']);
-  }
-   $editoras = $editora->obter_id();
-?>
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,6 +11,14 @@
 
   <?php
   require_once 'menu.php';
+  ?>
+  <?php 
+  require_once '../classes/Editora.php';
+  $editora = new Editora();
+  if(isset($_POST['nome_editora'])){
+      $editoras = $editora->obter($_POST['nome_editora']);
+  }
+   $editoras = $editora->obter();
   ?>
   <!-- Breadcrumb -->
   <nav class="px-6 py-3 text-sm text-gray-400" aria-label="Breadcrumb">
@@ -50,24 +51,29 @@
    
   <section class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
   <?php 
+  if(isset($editora)){
       foreach($editoras as $editora) {
   ?> 
     <div class="bg-gray-700 hover:bg-gray-600 rounded-lg p-6 shadow-lg">
       <h3 class="text-xl font-semibold mb-4 break-words overflow-hidden"><?= $editora['nome'] ?></h3>
-      <p class="text-sm text-gray-400 mb-4">Data de Cadastro: <?= $editora['data_cadastro'] ?></p>
+      <p class="text-sm text-gray-400 mb-4">Data de Cadastro: <?= date('d/m/Y', strtotime($editora['data_cadastro']))?></p>
       <p class="text-sm text-gray-300 mb-4">19</p>
   
     <div class="flex space-x-4">
-    <a href="cadastro_editora.php?id="<?="{$editora['id_editora']}"?> class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-1 px-4 rounded">Editar</a>
-      <a href="excluir_editora.php?id=00" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-1 px-4 rounded">Excluir</a>
+    <a href="cadastro_editora.php?id=<?=$editora['id_editora']?>" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-1 px-4 rounded">Editar</a>
+      <a href="excluir_editora.php?id=<?=$editora['id_editora']?>" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-1 px-4 rounded">Excluir</a>
     </div>
     </div>
     <?php 
       }
     ?>
   </section>
-
-  <!-- Mensagem se nenhum resultado -->
+    <?php }
+    else{
+      ?>
   <p style="text-align: center;">Dados não encontrados.</p>
+    <?php
+    }
+    ?>
 </body>
 </html>

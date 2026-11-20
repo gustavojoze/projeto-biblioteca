@@ -16,7 +16,7 @@ class Conexao{
             catch(Exception $e){
                 die('Outros erros não estabelecidos: '. $e->getMessage());
             }
-            return self::$con;
         }    
+        return self::$con;
     }
 }
