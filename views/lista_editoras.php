@@ -15,10 +15,12 @@
   <?php 
   require_once '../classes/Editora.php';
   $editora = new Editora();
+  $editoras = $editora->obter();
   if(isset($_POST['nome_editora'])){
-      $editoras = $editora->obter($_POST['nome_editora']);
+      $nome_editora  = htmlspecialchars($_POST['nome_editora']);
+      $editoras = $editora->obter($nome_editora);
   }
-   $editoras = $editora->obter();
+
   ?>
   <!-- Breadcrumb -->
   <nav class="px-6 py-3 text-sm text-gray-400" aria-label="Breadcrumb">
@@ -51,7 +53,6 @@
    
   <section class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
   <?php 
-  if(isset($editora)){
       foreach($editoras as $editora) {
   ?> 
     <div class="bg-gray-700 hover:bg-gray-600 rounded-lg p-6 shadow-lg">
@@ -65,13 +66,13 @@
     </div>
     </div>
     <?php 
-      }
-    ?>
+       }
+    ?> 
   </section>
-    <?php }
-    else{
+   <?php
+      if(empty($editoras)){
       ?>
-  <p style="text-align: center;">Dados não encontrados.</p>
+      <p style="text-align: center">Dados não encontrados.</p>
     <?php
     }
     ?>

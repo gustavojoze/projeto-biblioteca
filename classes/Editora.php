@@ -48,8 +48,8 @@ class Editora
         // Não sei porque left join?
 
         if (isset($nome)) {
-            $sql .= " WHERE UPPER(e.nome) LIKE UPPER(%?%)";
-            $params[] = $nome;
+            $sql .= " WHERE UPPER(e.nome) LIKE UPPER(?)";
+            $params[] = "%$nome%";
         }
         $sql .= 'GROUP BY e.id_editora, e.nome, e.data_cadastro';
 
