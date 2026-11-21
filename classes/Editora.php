@@ -25,15 +25,18 @@ class Editora
             }
             $editora = $stm->fetch(PDO::FETCH_ASSOC);
             return $editora;
-        } catch (Exception $e) {
-            return array();
-        } catch (PDOException $e) {
+        } 
+        catch (PDOException $e) {
             return array();
         }
+        catch (Exception $e) {
+            return array();
+        } 
     }
 
     public function obter($nome = null)
     {
+        try{
         $params = [];
 
         $this->con = Conexao::getConexao();
@@ -43,7 +46,7 @@ class Editora
                                e.data_cadastro,
                                COUNT(l.id_livro) as total_livros
                         FROM editora e
-                        LEFT JOIN livro l ON l.id_livro=e.id_editora
+                        LEFT JOIN livro l ON l.id_editora=e.id_editora
                         ";
         // Não sei porque left join?
 
@@ -59,6 +62,13 @@ class Editora
         $dados = $stm->fetchAll(PDO::FETCH_ASSOC);
 
         return $dados;
+        }
+         catch (PDOException $e) {
+            return array();
+        }
+        catch (Exception $e) {
+            return array();
+         }
     }
 
     public function alterar($id_editora, $nome)
@@ -76,11 +86,13 @@ class Editora
             $stm->execute();
 
             return true;
-        } catch (Exception $e) {
-            return false;
-        } catch (PDOException $e) {
+        } 
+        catch (PDOException $e) {
             return false;
         }
+        catch (Exception $e) {
+            return false;
+         }
     }
 
     public function inserir($nome)
@@ -96,11 +108,13 @@ class Editora
             $stm->execute();
 
             return true;
-        } catch (Exception $e) {
-            return false;
-        } catch (PDOException $e) {
-            return false;
         }
+        catch (PDOException $e) {
+            return false;
+        } 
+        catch (Exception $e) {
+            return false;
+        } 
     }
 
     public function deletar($id_editora)
@@ -110,21 +124,23 @@ class Editora
 
             $this->con->beginTransaction();
 
-            $this->deletarExemplar($id_editora);
             $this->deletarLocacao($id_editora);
+            $this->deletarExemplar($id_editora);
             $this->deletarLivro($id_editora);
             $this->deletarEditora($id_editora);
 
             $this->con->commit();
-        } catch (Exception $e) {
-
-            $this->con->rollback();
-            return false;
-        } catch (PDOException $e) {
-
-            $this->con->rollback();
-            return false;
         }
+        catch (PDOException $e) {
+
+            $this->con->rollback();
+            return false;
+        } 
+        catch (Exception $e) {
+
+            $this->con->rollback();
+            return false;
+        } 
     }
 
    private function deletarLivro($id_editora)

@@ -42,7 +42,7 @@
         <input id="nome_editora" name="nome_editora" type="text" autocomplete="off" 
                class="w-full p-2 rounded bg-gray-700 text-white border border-gray-600" 
                required placeholder="Digite o nome da editora" maxlength="100"
-               value=<?= $nome ?? '' ?>>
+               value="<?= $nome ?? '' ?>">
       </div>
       <!-- Botão Salvar -->
       <div class="text-right">
