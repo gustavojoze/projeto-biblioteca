@@ -49,4 +49,5 @@ if(isset($_POST['nome_editora'])){
 
  function redirecionar_pagina(){
     header("Location: http://localhost/cursoUdemy/projeto-biblioteca/projetoInicioBiblioteca/projeto_biblioteca_apenas_html/index.php");
+    exit;
  }
