@@ -66,7 +66,7 @@
       
       <!-- Imagem do livro -->
       <div class="flex-shrink-0">
-        <img src="../imagens/<?= $imagem ?? '' ?>" alt="Capa do Livro" class="w-full lg:w-60 h-auto rounded-lg shadow-md" />
+        <img src="../imagens/<?= $imagem ?? '' ?>" alt="../imagens/<?= $imagem ?? '' ?>" class="w-full lg:w-60 h-auto rounded-lg shadow-md" />
       </div>
 <div class="flex-1">
         <h2 class="text-3xl font-bold mb-2"><?= $titulo ?? '' ?></h2>
@@ -120,8 +120,8 @@
           Novo
         </a>
       </div>
-      <?php
-         foreach($exemplares as $exe){
+      <?php 
+        if(!empty($exemplares)){
       ?>
       <table class="min-w-full table-auto text-sm">
         <thead>
@@ -133,6 +133,9 @@
           </tr>
         </thead>
         <tbody>
+          <?php
+              foreach($exemplares as $exe){
+            ?>
           <tr class="hover:bg-gray-600">
             <td class="py-2 px-4"><?= $exe['codigo'] ?></td>
             <td class="py-2 px-4"><?= $exe['data_cadastro'] ?></td>
@@ -141,18 +144,19 @@
               <a href="excluir_exemplar.php?id=<?=$exe['id_exemplar']?>" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-1 px-4 rounded">Excluir</a>
             </td>
           </tr>
-        </tbody>
-      </table>
-      <?php 
+           <?php 
          }
       ?>
-      <?php 
-        if(empty($exemplares)){
+        </tbody>
+      </table>
+     <?php 
+        }else{ 
+          echo '<p class="text-center"> Nenhum exemplar cadastrado para este livro.</p>'; 
+        }
       ?>
-      <p> Nenhum exemplar cadastrado para este livro.</p>
-      <?php 
-        }      
-      ?>
+      
+      
+      
     </section>
   </main>
 

@@ -9,7 +9,10 @@
 <body class="bg-gray-900 text-white min-h-screen font-sans">
 
   <?php
+   
+    require_once '../processamento/livro_processamento.php';
     require_once 'menu.php';
+
   ?>
   
   <section class="p-4 max-w-4xl mx-auto">
@@ -24,17 +27,21 @@
     </a>
 
     <h2 class="text-3xl font-bold mb-6 border-b border-gray-700 pb-2">Cadastro de Livro</h2>
-
-    <div class="mb-6 bg-red-700 text-white px-5 py-3 rounded-lg shadow-md flex items-start gap-3 animate-pulse">
-      <svg class="w-6 h-6 mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 5a7 7 0 100 14 7 7 0 000-14z"/>
-      </svg>
-      <div>
-        <strong class="block font-bold mb-1">Erro:</strong>
-        <span>Erro aqui</span>
-      </div>
-    </div>
-  
+    <?php 
+      if(!empty($msg_erro)){
+    ?>
+     <div class="mb-6 bg-red-700 text-white px-5 py-3 rounded-lg shadow-md flex items-start gap-3 animate-pulse">
+        <svg class="w-6 h-6 mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 5a7 7 0 100 14 7 7 0 000-14z"/>
+        </svg>
+        <div>
+          <strong class="block font-bold mb-1">Erro:</strong>
+          <span><?= $msg_erro?></span>
+        </div>
+     </div>
+    <?php 
+          }
+    ?>
     <form method="POST" enctype="multipart/form-data" class="bg-gray-800 p-6 rounded-xl shadow-lg space-y-6">
 
       <div>
@@ -43,7 +50,7 @@
           type="text"
           id="titulo"
           name="titulo"
-          value=""
+          value="<?= $titulo ?? ''?>"
           maxlength="200"
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
@@ -57,7 +64,7 @@
           id="descricao"
           name="descricao"
           maxlength="2000"
-          value=""
+          value="<?= $descricao ?? '' ?>"
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         />
@@ -71,7 +78,16 @@
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
           <option value="">Selecione uma opção</option>
-          <option value="">Autor 1</option>
+          <?php 
+            foreach($autores as $aut){
+          ?>
+          <option value="<?= $aut['id_autor'] ?>"
+          <?= $id_autor ?? '' == $aut['id_autor'] ? 'selected' : '' ?>
+          >
+          <?= $aut['nome'] ?></option>
+          <?php 
+            }
+          ?>
         </select>
       </div>
 
@@ -82,7 +98,7 @@
           id="ano_publicacao"
           name="ano_publicacao"
           maxlength="4"
-          value=""
+          value="<?= $ano_publicacao ?? '' ?>"
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         />
@@ -97,7 +113,17 @@
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         >
           <option value="">Selecione uma opção</option>
-          <option value="">Editora 1</option>
+            <?php 
+            foreach($editoras as $edi){
+          ?>
+          <option value="<?= $edi['id_editora'] ?>"
+          <?= $id_editora ?? '' == $edi['id_editora'] ? 'selected' : '' ?>
+          >
+            <?= $edi['nome'] ?>
+          </option>
+          <?php 
+            }
+          ?>
         </select>
       </div>
 
@@ -109,9 +135,17 @@
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition">
           <option value="">Selecione uma opção</option>
-          <option value="">
-            Romance
-          </option>
+          <?php 
+            foreach($categorias as $cat){
+          ?>
+          <option value="<?= $cat['id_categoria'] ?>"
+          <?= $id_categoria ?? '' == $cat['id_categoria'] ? 'selected' : '' ?>  
+          >
+          <?= $cat['descricao'] ?>
+        </option>
+          <?php 
+            }
+          ?>
         </select>
       </div>
 
@@ -122,7 +156,7 @@
           id="isbn"
           name="isbn"
           maxlength="20"
-          value=""
+          value="<?= $ISBN ?? '' ?>"
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         />
       </div>
@@ -135,8 +169,8 @@
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         >
-          <option value="1">Ativo</option>
-          <option value="0">Inativo</option>
+          <option value="1" <?= $status_desc ?? '' == 'Ativo'? 'selected' : ''   ?>>Ativo</option>
+          <option value="0" <?= $status_desc ?? ''== 'Inativo'? 'selected' : ''   ?>>Inativo</option>
         </select>
       </div>
 
@@ -153,11 +187,11 @@
 
       <!-- Pré-visualização -->
       <div id="preview-container" 
-           class="mt-3 relative max-w-[200px] 'hidden' ?>">
+           class="mt-3 relative max-w-[200px] <?= $tem_img_salva ? '': 'hidden'?>">
         <input type="hidden" id="remover_imagem_flag" name="remover_imagem" value="0">
         
         <img id="preview-imagem"
-             src=""
+             src="../imagens/<?= $imagem ?? ''?>"
              class="rounded-lg shadow-md w-full h-auto border border-gray-600"
              alt="Pré-visualização">
 
