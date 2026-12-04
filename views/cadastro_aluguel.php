@@ -9,8 +9,12 @@
 <body class="bg-gray-900 text-white min-h-screen font-sans">
 
   <?php
+  require_once '../processamento/locacao_processamento.php';
   require_once 'menu.php';
   ?>
+  <?php 
+      if(!empty($msg_erro)){
+    ?>
   <div class="mx-4 mb-6 bg-red-700 text-white px-5 py-3 rounded-lg shadow-md flex items-start gap-3 max-w-4xl mx-auto">
     <svg class="w-6 h-6 mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 5a7 7 0 100 14 7 7 0 000-14z"/>
@@ -20,7 +24,9 @@
       <span>erro aqui</span>
     </div>
   </div>
-  
+  <?php 
+    }
+  ?>
   <section class="pt-6 pb-2 max-w-4xl mx-auto">
     <a href="lista_alugueis.php" 
       class="inline-flex items-center gap-2 bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 px-4 rounded shadow transition">
@@ -41,26 +47,60 @@
     <form method="POST" class="space-y-6">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
-        <!-- Usuário (simulando já selecionado e fixo) -->
+       
         <div>
           <label for="usuario" class="block text-sm font-medium text-gray-300 mb-2">Usuário</label>
-          <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="" />
+           <!-- Usuário (simulando já selecionado e fixo) -->
+        <?php 
+            if(!empty($id_locacao)){ 
+        ?>
+          <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="<?= $nome_usuario ?>" />
+          <?php 
+            }else{
+          ?>
           <select id="usuario" name="usuario" required class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="">Selecione o Usuário</option>
-            <option value=""> Maria Angela</option>
+          <?php 
+            foreach($usuarios as $usu){
+          ?>  
+          <option value="">Selecione o Usuário</option>
+            <option value="<?= $usu['id_usuario'] ?>"<?= $usu['id_usuario']??'' == $id_usuario  ? 'select' : '' ?>>
+              <?= $usu['nome'] ?>
+            </option>
+            <?php 
+             }
+              ?>
           </select>
+           <?php 
+          }
+          ?>
         </div>
-
+       
+      
         <!-- Livro (simulando já selecionado e fixo) -->
         <div>
           <label for="livro" class="block text-sm font-medium text-gray-300 mb-2">Livro</label>
+             <?php 
+            if(!empty($id_locacao)){ 
+        ?>
           <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="" />
+         <?php 
+            }else{
+          ?>
           <select id="livro" name="livro" required class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="">Selecione o Livro</option>
-            <option value="">
-              Um Amor para recordar
+           <?php 
+            foreach($livros as $li){
+          ?>  
+          <option value="">Selecione o Usuário</option>
+            <option value="<?= $li['id_livro'] ?>"<?= $li['id_livro']??'' == $li['id_livro']  ? 'select' : '' ?>>
+              <?= $li['titulo'] ?>
             </option>
+            <?php 
+             }
+              ?>
           </select>
+         <?php 
+            }
+          ?>
         </div>
 
         <!-- Data da Locação -->
