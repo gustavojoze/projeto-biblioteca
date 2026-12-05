@@ -35,21 +35,22 @@ if(isset($_GET['id'])){
 // pagina cadastro
 if(isset($_POST['usuario'])){
     
-   $id_locacao = htmlspecialchars($_POST['locacao']);
    $id_usuario = htmlspecialchars($_POST['usuario']);
-   $data_locacao = htmlspecialchars($_POST['data_locacao']);
+   $id_livro = htmlspecialchars($_POST['livro']);
    $data_devolucao_prevista = htmlspecialchars($_POST['data_devolucao_prevista']);
-   $data_devolucao = htmlspecialchars($_POST['data_devolucao']);
-   $id_status_locacao = htmlspecialchars($_POST['situacao']);
-    
-    if(empty($id_locacao)){
 
-        if(!$locacao->inserir($id_locacao,
-                            $id_usuario,
-                            $data_locacao,
-                            $data_devolucao_prevista,
-                            $data_devolucao,
-                            $id_status_locacao,)){
+   
+
+    if(empty($id_locacao)){
+        if(!$locacao->obter_exemplar_livro($id_livro)){
+            $msg_erro = "Não foi possivel obeter um exemplar para livro";
+        }{
+            $id_exemplar = $locacao->obter_exemplar_livro($id_livro);
+        }
+        if(!$locacao->inserir( $id_usuario,
+                               $id_exemplar,
+                               $data_devolucao_prevista,
+                            )){
             $msg_erro = "Não foi possivel inserir";
         }
 

@@ -21,7 +21,7 @@
     </svg>
     <div class="flex-1">
       <strong class="block font-bold mb-1">Erro:</strong>
-      <span>erro aqui</span>
+      <span><?=$msg_erro?></span>
     </div>
   </div>
   <?php 
@@ -59,10 +59,10 @@
             }else{
           ?>
           <select id="usuario" name="usuario" required class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+           <option value="">Selecione o Usuário</option>
           <?php 
             foreach($usuarios as $usu){
           ?>  
-          <option value="">Selecione o Usuário</option>
             <option value="<?= $usu['id_usuario'] ?>"<?= $usu['id_usuario']??'' == $id_usuario  ? 'select' : '' ?>>
               <?= $usu['nome'] ?>
             </option>
@@ -79,19 +79,19 @@
         <!-- Livro (simulando já selecionado e fixo) -->
         <div>
           <label for="livro" class="block text-sm font-medium text-gray-300 mb-2">Livro</label>
-             <?php 
-            if(!empty($id_locacao)){ 
-        ?>
-          <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="" />
+           <?php 
+              if(!empty($id_locacao)){ 
+            ?>
+          <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="<?= $titulo_livro ?>" />
          <?php 
             }else{
           ?>
           <select id="livro" name="livro" required class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
-           <?php 
-            foreach($livros as $li){
-          ?>  
           <option value="">Selecione o Usuário</option>
-            <option value="<?= $li['id_livro'] ?>"<?= $li['id_livro']??'' == $li['id_livro']  ? 'select' : '' ?>>
+            <?php 
+              foreach($livros as $li){
+            ?>  
+            <option value="<?= $li['id_livro'] ?>"<?= $id_livro??'' == $li['id_livro']  ? 'select' : '' ?>>
               <?= $li['titulo'] ?>
             </option>
             <?php 
@@ -104,27 +104,47 @@
         </div>
 
         <!-- Data da Locação -->
-        <div>
-          <label for="data_locacao" class="block text-sm font-medium text-gray-300 mb-2">Data da Locação</label>
-          <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="" />
-        </div>
-        
+        <?php 
+          if(!empty($id_locacao)){ 
+        ?>
+          <div>
+            <label for="data_locacao" class="block text-sm font-medium text-gray-300 mb-2">Data da Locação</label>
+            <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="<?= $data_locacao?>" />
+          </div>
+        <?php 
+          }
+        ?>
+
         <!-- Data da Devolução Prevista -->
         <div>
           <label for="data_devolucao_prevista" class="block text-sm font-medium text-gray-300 mb-2">Data da Devolução Prevista</label>
-          <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="" />
+           <?php 
+            if(!empty($id_locacao)){ 
+            ?>
+          <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="<?= $data_devolucao_prevista?>" />
+          <?php 
+             }else{
+          ?>
           <input type="date" name="data_devolucao_prevista" value="" class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <?php 
+            }
+          ?>
         </div>
+        <?php 
+          if(!empty($id_locacao)){ 
+        ?>
         <div>
           <label class="block text-sm font-medium text-gray-300 mb-2">Data da Devolução</label>
-          <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="" />
+          <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="<?= $data_devolucao ?>" />
         </div>
         <div>
           <label class="block text-sm font-semibold mb-2">Situação</label>
-          <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="" />
+          <input type="text" readonly class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600" value="<?= $status_locacao_desc ?>" />
         </div>
       </div>
-
+      <?php 
+       }
+        ?>
       <!-- Botão de ação -->
       <div class="mt-8 flex justify-end">
         <!--<button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition" name="devolver">

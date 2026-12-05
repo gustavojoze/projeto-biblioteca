@@ -20,6 +20,7 @@ public function obter_id($id_locacao){
                             l.id_status_locacao,
                             u.nome AS nome_usuario,
                             li.titulo AS titulo_livro,
+                            li.id_livro AS id_livro,
                             li.imagem AS imagem_livro,
                             s.descricao AS status_locacao_desc
                     FROM   locacao  l
@@ -59,6 +60,7 @@ public function obter_id($id_locacao){
                             u.nome AS nome_usuario,
                             li.titulo AS titulo_livro,
                             li.imagem AS imagem_livro,
+                            li.id_livro AS id_livro,
                             s.descricao AS status_locacao_desc
                     FROM   locacao  l
                     JOIN  usuario u ON l.id_usuario = u.id_usuario
@@ -141,43 +143,53 @@ public function obter_id($id_locacao){
     }
 
 
+       public function obter_exemplar_livro($id_livro){
+            $stm = $this->con->prepare("SELECT id_exemplar 
+                                        FROM exemplar exe
+                                        WHERE id_livro = :id_livro 
+                                        AND NOT EXISTS(
+                                        SELECT 1 FROM locacao lo 
+                                        WHERE lo.id_exemplar = exe.id_exemplar
+                                        AND lo.id_status_locacao IN(1, 2))");
+            
+            $stm->execute([":id_livro"=>$id_livro]);
+            
+            $dado = $stm->fetch(PDO::FETCH_ASSOC);
+            
+            if(empty($dado['id_exemplar'])){
+                return null;
+            }
+            
+            return $dado['id_exemplar']; 
+        }
 
 
-    public function inserir( $id_locacao,
+    public function inserir( 
                             $id_usuario,
-                            $data_locacao,
-                            $data_devolucao_prevista,
-                            $data_devolucao,
-                            $id_status_locacao,){
+                            $id_exemplar,
+                            $data_devolucao_prevista
+                            ){
         try{
             $params = [];
             $sql = "INSERT INTO locacao( 
                     id_usuario,
-                    data_locacao,
-                    data_devolucao_prevista,       
-                    data_devolucao,
-                    id_status_locacao,
+                    id_exemplar,
+                    data_devolucao_prevista 
                     )
                     VALUES(
                         :id_usuario,
-                        :id_locacao,
-                        :data_locacao,
-                        :data_devolucao,
-                        :data_devolucao_prevista,
-                        :id_status_locacao
+                        :id_exemplar,
+                        :data_devolucao_prevista
                         )";
 
             $smt = $this->con->prepare($sql);
             
             $params = [
                     ":id_usuario"=>$id_usuario,
-                    ":id_locacao"=>$id_locacao,
-                    ":data_locacao"=>$data_locacao,
-                    ":data_devolucao"=>$data_devolucao,
-                    ":data_devolucao_prevista"=>$data_devolucao_prevista,
-                    ":id_status_locacao"=>$id_status_locacao  
+                    ":id_exemplar"=>$id_exemplar,
+                    ":data_devolucao_prevista"=>$data_devolucao_prevista
             ];
-
+            var_dump($params);
             $smt->execute($params);
 
             return true;
