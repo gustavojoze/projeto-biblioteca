@@ -9,8 +9,10 @@
 <body class="bg-gray-900 text-white min-h-screen font-sans">
 
   <?php
+    require_once '../processamento/usuario_processamento.php';
     require_once 'menu.php';
   ?>
+  
   
   <section class="p-4 max-w-4xl mx-auto">
 
@@ -23,30 +25,41 @@
       Voltar
     </a>
 
-    <div class="mb-6 bg-red-700 text-white px-5 py-3 rounded-lg shadow-md flex items-start gap-3 animate-pulse">
-      <svg class="w-6 h-6 mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 5a7 7 0 100 14 7 7 0 000-14z"/>
-      </svg>
-      <div>
-        <strong class="block font-bold mb-1">Erro:</strong>
-        <span>Erro aqui</span>
+    <?php
+    if(!empty($msg_erro)){
+      ?>
+      <div class="mb-6 bg-red-700 text-white px-5 py-3 rounded-lg shadow-md flex items-start gap-3 animate-pulse">
+        <svg class="w-6 h-6 mt-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M12 5a7 7 0 100 14 7 7 0 000-14z"/>
+        </svg>
+        <div>
+          <strong class="block font-bold mb-1">Erro:</strong>
+          <span><?= $msg_erro ?></span>
+        </div>
       </div>
-    </div>
+      <?php
+    } ?>
 
     <h2 class="text-3xl font-bold mb-6 border-b border-gray-700 pb-2">Cadastro de Usuário</h2>
 
     <form method="POST" class="space-y-6 bg-gray-800 p-6 rounded-xl shadow-lg">
-      <div>
-        <label for="data_cadastro" class="block text-sm font-medium text-gray-300 mb-2">Data de cadastro</label>
-        <input
-          type="text"
-          id="data_cadastro"
-          value=""
-          disabled
-          title="Data de cadastro"
-          class="w-full p-3 rounded-md bg-gray-700 text-gray-300 border border-gray-600 cursor-not-allowed"
-        />
-      </div>
+
+      <?php
+      if(!empty($id)){
+        ?>
+        <div>
+          <label for="data_cadastro" class="block text-sm font-medium text-gray-300 mb-2">Data de cadastro</label>
+          <input
+            type="text"
+            id="data_cadastro"
+            value="<?= $data_cadastro ?? ''?>"
+            disabled
+            title="Data de cadastro"
+            class="w-full p-3 rounded-md bg-gray-700 text-gray-300 border border-gray-600 cursor-not-allowed"
+          />
+        </div>
+        <?php
+      } ?>
 
       <div>
         <label for="cpf" class="block text-sm font-medium text-gray-300 mb-2">CPF</label>
@@ -56,7 +69,7 @@
           id="cpf"
           maxlength="14"
           placeholder="CPF"
-          value=""
+          value="<?= $cpf_formatado ?? ''?>"
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         />
@@ -70,7 +83,7 @@
           id="nome"
           maxlength="100"
           placeholder="Nome completo"
-          value=""
+          value="<?= $nome ?? ''?>"
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         />
@@ -84,7 +97,7 @@
           id="email"
           maxlength="100"
           placeholder="E-mail"
-          value=""
+          value="<?= $email ?? ''?>"
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         />
@@ -98,7 +111,7 @@
           name="telefone"
           maxlength="20"
           placeholder="Telefone"
-          value=""
+          value="<?= $telefone ?? ''?>"
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         />
@@ -113,7 +126,8 @@
           placeholder="Endereço completo"
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition resize-none"
-          rows="4"></textarea>
+          rows="4"
+        ><?= $endereco ?? ''?></textarea>
       </div>
 
       <div>
@@ -124,8 +138,8 @@
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         >
-          <option value="1">Ativo</option>
-          <option value="0">Inativo</option>
+          <option value="1" <?= isset($status) && $status == 1 ? 'selected' : ''; ?>>Ativo</option>
+          <option value="0" <?=  isset($status) && $status == 0 ? 'selected' : ''; ?>>Inativo</option>
         </select>
       </div>
 

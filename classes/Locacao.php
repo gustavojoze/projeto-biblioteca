@@ -47,6 +47,33 @@ public function obter_id($id_locacao){
         }
     }
 
+
+    public function obter_id_usuario($id_usuario){
+         try{
+            $sql = $this->con->prepare("SELECT DATE_FORMAT(l.data_locacao, '%d/%m/%Y') AS data_locacao,
+                                                   DATE_FORMAT(l.data_devolucao, '%d/%m/%Y') AS data_devolucao,
+                                                   l.id_status_locacao,
+                                                   li.imagem,
+                                                   li.titulo
+                                              FROM locacao l
+                                              JOIN exemplar e ON l.id_exemplar = e.id_exemplar
+                                              JOIN livro li   ON e.id_livro = li.id_livro
+                                             WHERE l.id_usuario = :id_usuario");
+
+            $sql->bindValue(':id_usuario', $id_usuario);
+            $sql->execute();              
+            $dados = $sql->fetchAll(PDO::FETCH_ASSOC);   
+
+            return $dados;
+        }catch(PDOException $e)
+        {
+            return array();
+        }catch(Exception $e)
+        {
+            return array();
+        }
+    }
+
     public function obter($nome_usuario=null, $titulo_livro=null,  $id_status_locacao=null){
         try{
             $params = [];
