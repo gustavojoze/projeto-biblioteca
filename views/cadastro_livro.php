@@ -117,7 +117,7 @@
             foreach($editoras as $edi){
           ?>
           <option value="<?= $edi['id_editora'] ?>"
-          <?= $id_editora ?? '' == $edi['id_editora'] ? 'selected' : '' ?>
+          <?= isset($id_editora) && $id_editora == $edi['id_editora'] ? 'selected' : '' ?>
           >
             <?= $edi['nome'] ?>
           </option>
@@ -139,7 +139,7 @@
             foreach($categorias as $cat){
           ?>
           <option value="<?= $cat['id_categoria'] ?>"
-          <?= $id_categoria ?? '' == $cat['id_categoria'] ? 'selected' : '' ?>  
+         <?= isset($id_categoria) && $id_categoria == $cat['id_categoria'] ? 'selected' : '' ?>
           >
           <?= $cat['descricao'] ?>
         </option>

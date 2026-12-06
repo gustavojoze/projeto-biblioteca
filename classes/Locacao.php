@@ -1,56 +1,18 @@
-<?php 
-require_once "Conexao.php";
+<?php
+require_once 'Conexao.php';
 
 class Locacao{
 
-private $con;
+    private $conexao;
 
-public function __construct() {
-    $this->con = Conexao::getConexao();
-}
-
-public function obter_id($id_locacao){
-        try{
-            $sql = "SELECT  l.id_locacao,
-                            l.id_exemplar,
-                            l.id_usuario,
-                            DATE_FORMAT(l.data_locacao, '%d/%m/%Y') AS data_locacao,
-                            DATE_FORMAT(l.data_devolucao_prevista, '%d/%m/%Y') AS data_devolucao_prevista,
-                            DATE_FORMAT(l.data_devolucao, '%d/%m/%Y') AS data_devolucao,
-                            l.id_status_locacao,
-                            u.nome AS nome_usuario,
-                            li.titulo AS titulo_livro,
-                            li.id_livro AS id_livro,
-                            li.imagem AS imagem_livro,
-                            s.descricao AS status_locacao_desc
-                    FROM   locacao  l
-                    JOIN  usuario u ON l.id_usuario = u.id_usuario
-                    JOIN  status_locacao s  ON l.id_status_locacao = s.id_status_locacao
-                    JOIN  exemplar e ON e.id_exemplar = l.id_exemplar
-                    JOIN  livro li ON e.id_livro  = li.id_livro 
-                    WHERE l.id_locacao = :id_locacao";
-
-            $stm = $this->con->prepare($sql);
-
-            $stm->bindValue(":id_locacao",$id_locacao);
-
-            $stm->execute();
-
-            $dado = $stm->fetch(PDO::FETCH_ASSOC);
-
-            return $dado;
-        }catch(PDOException $e){
-            return array();
-        }
-        catch(Exception $e){
-            return array();
-        }
+    public function __construct()
+    {
+        $this->conexao = Conexao::getConexao();
     }
-
 
     public function obter_id_usuario($id_usuario){
          try{
-            $sql = $this->con->prepare("SELECT DATE_FORMAT(l.data_locacao, '%d/%m/%Y') AS data_locacao,
+            $sql = $this->conexao->prepare("SELECT DATE_FORMAT(l.data_locacao, '%d/%m/%Y') AS data_locacao,
                                                    DATE_FORMAT(l.data_devolucao, '%d/%m/%Y') AS data_devolucao,
                                                    l.id_status_locacao,
                                                    li.imagem,
@@ -74,182 +36,164 @@ public function obter_id($id_locacao){
         }
     }
 
-    public function obter($nome_usuario=null, $titulo_livro=null,  $id_status_locacao=null){
-        try{
+    public function obter($usuario = null, $titulo = null, $id_status_locacao = null, $id_usuario = null){
+         try{
             $params = [];
-            $sql = "SELECT  l.id_locacao,
-                            l.id_exemplar,
-                            l.id_usuario,
-                            DATE_FORMAT(l.data_locacao, '%d/%m/%Y') AS data_locacao,
-                            DATE_FORMAT(l.data_devolucao_prevista, '%d/%m/%Y') AS data_devolucao_prevista,
-                            DATE_FORMAT(l.data_devolucao, '%d/%m/%Y') AS data_devolucao,
-                            l.id_status_locacao,
-                            u.nome AS nome_usuario,
-                            li.titulo AS titulo_livro,
-                            li.imagem AS imagem_livro,
-                            li.id_livro AS id_livro,
-                            s.descricao AS status_locacao_desc
-                    FROM   locacao  l
-                    JOIN  usuario u ON l.id_usuario = u.id_usuario
-                    JOIN  status_locacao s  ON l.id_status_locacao = s.id_status_locacao
-                    JOIN  exemplar e ON e.id_exemplar = l.id_exemplar
-                    JOIN  livro li ON e.id_livro  = li.id_livro 
-                    WHERE 1=1 ";
-                
-                if (!empty($nome_usuario)) {
-                    $sql .= " AND UPPER(u.nome) LIKE UPPER(?)";
-                    $params[] = "%$nome_usuario%";
-                }
-                
-                if (!empty($titulo_livro)) {
-                    $sql .= " AND UPPER(li.titulo) LIKE UPPER(?)";
-                    $params[] = "%$titulo_livro%";
-                }
 
-                if (!empty($id_status_locacao)) {
-                    $sql .= " AND l.id_status_locacao = ?";
-                    $params[] = "$id_status_locacao";
-                }
-                
-              
-                
-                $smt = $this->con->prepare($sql);
-                $smt->execute($params);
+            $sql = "SELECT l.id_locacao,
+                           DATE_FORMAT(l.data_devolucao, '%d/%m/%Y') AS data_devolucao,
+                           DATE_FORMAT(l.data_devolucao_prevista, '%d/%m/%Y') AS data_devolucao_prevista,
+                           DATE_FORMAT(l.data_locacao, '%d/%m/%Y') AS data_locacao,
+                           s.descricao AS status_locacao_desc,
+                           u.nome AS usuario,
+                           v.titulo AS livro,
+                           v.imagem,
+                           l.id_status_locacao
+                      FROM locacao l
+                      JOIN exemplar e       ON l.id_exemplar = e.id_exemplar
+                      JOIN livro v          ON e.id_livro = v.id_livro
+                      JOIN status_locacao s ON l.id_status_locacao = s.id_status_locacao
+                      JOIN usuario u        ON l.id_usuario = u.id_usuario
+                     WHERE 1=1";
 
-                $dados = $smt->fetchAll(PDO::FETCH_ASSOC);
-
-                return $dados;
-            }catch(PDOException $e){
-                echo $e->getMessage();
-                return array();
+            if (!empty($usuario)) {
+                $sql .= " AND UPPER(u.nome) LIKE UPPER(:usuario)";
+                $params[':usuario'] = "%$usuario%";
             }
-            catch(Exception $e){
-                echo $e->getMessage();
-                return array();
+            if (!empty($titulo)) {
+                $sql .= " AND UPPER(v.titulo) LIKE UPPER(:titulo)";
+                $params[':titulo'] = "%$titulo%";
             }
-    }
-
-
-    public function alterar( $id_locacao,
-                            $id_usuario,
-                            $data_locacao,
-                            $data_devolucao_prevista,
-                            $data_devolucao,
-                            $id_status_locacao,
-                            ){
-    try{
-        $params = [];
-        $sql = "UPDATE locacao 
-                SET id_usuario = :id_usuario,
-                    data_locacao = :data_locacao,
-                    data_devolucao_prevista = :data_devolucao_prevista,       
-                    data_devolucao = :data_devolucao,
-                    id_status_locacao = :id_status_locacao
-                WHERE id_locacao = :id_locacao";
-
-        $smt = $this->con->prepare($sql);
-        
-        $params = [
-                    ":id_usuario"=>$id_usuario,
-                    ":id_locacao"=>$id_locacao,
-                    ":data_locacao"=>$data_locacao,
-                    ":data_devolucao"=>$data_devolucao,
-                    ":data_devolucao_prevista"=>$data_devolucao_prevista,
-                    ":id_status_locacao"=>$id_status_locacao  
-        ];
-
-        $smt->execute($params);
-
-        return true;
-    }catch(PDOException $e){
-        return false;
-    }
-    catch(Exception $e){
-        return false;
-    }
-    }
-
-
-       public function obter_exemplar_livro($id_livro){
-            $stm = $this->con->prepare("SELECT id_exemplar 
-                                        FROM exemplar exe
-                                        WHERE id_livro = :id_livro 
-                                        AND NOT EXISTS(
-                                        SELECT 1 FROM locacao lo 
-                                        WHERE lo.id_exemplar = exe.id_exemplar
-                                        AND lo.id_status_locacao IN(1, 2))");
-            
-            $stm->execute([":id_livro"=>$id_livro]);
-            
-            $dado = $stm->fetch(PDO::FETCH_ASSOC);
-            
-            if(empty($dado['id_exemplar'])){
-                return null;
+            if (!empty($id_status_locacao)) {
+                $sql .= " AND l.id_status_locacao = :id_status_locacao";
+                $params[':id_status_locacao'] = $id_status_locacao;
             }
+
+            if(!empty($id_usuario)){
+                $sql .= " AND u.id_usuario = :id_usuario";
+                $params[':id_usuario'] = $id_usuario;
+            }
+
+            $sql .= " ORDER BY l.data_locacao DESC LIMIT 100";
             
-            return $dado['id_exemplar']; 
+            $stmt = $this->conexao->prepare($sql);
+            $stmt->execute($params);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        }catch(PDOException $e)
+        {
+            return array();
+        }catch(Exception $e)
+        {
+            return array();
         }
+    }
 
-
-    public function inserir( 
-                            $id_usuario,
-                            $id_exemplar,
-                            $data_devolucao_prevista
-                            ){
+    public function obter_id($id_locacao){
         try{
-            $params = [];
-            $sql = "INSERT INTO locacao( 
-                    id_usuario,
-                    id_exemplar,
-                    data_devolucao_prevista 
-                    )
-                    VALUES(
-                        :id_usuario,
-                        :id_exemplar,
-                        :data_devolucao_prevista
-                        )";
+            $sql = $this->conexao->prepare("SELECT l.id_locacao,
+                                                   DATE_FORMAT(l.data_devolucao, '%d/%m/%Y') AS data_devolucao,
+                                                   DATE_FORMAT(l.data_devolucao_prevista, '%d/%m/%Y') AS data_devolucao_prevista,
+                                                   DATE_FORMAT(l.data_locacao, '%d/%m/%Y') AS data_locacao,
+                                                   u.id_usuario,
+                                                   u.nome,
+                                                   li.id_livro,
+                                                   li.titulo,
+                                                   l.id_status_locacao,
+                                                   sl.descricao AS status_desc
+                                              FROM locacao l
+                                              JOIN exemplar e ON l.id_exemplar = e.id_exemplar
+                                              JOIN livro li   ON e.id_livro = li.id_livro
+                                              JOIN usuario u  ON l.id_usuario = u.id_usuario
+                                              JOIN status_locacao sl ON l.id_status_locacao = sl.id_status_locacao
+                                             WHERE l.id_locacao = :id_locacao");
 
-            $smt = $this->con->prepare($sql);
-            
-            $params = [
-                    ":id_usuario"=>$id_usuario,
-                    ":id_exemplar"=>$id_exemplar,
-                    ":data_devolucao_prevista"=>$data_devolucao_prevista
-            ];
-            var_dump($params);
-            $smt->execute($params);
+            $sql->bindValue(':id_locacao', $id_locacao);
+            $sql->execute();              
+            $dados = $sql->fetch(PDO::FETCH_ASSOC);   
 
-            return true;
-        }catch(PDOException $e){
-            echo $e->getCode();
-            return false;
+            return $dados;
+        }catch(PDOException $e)
+        {
+            return array();
+        }catch(Exception $e)
+        {
+            return array();
         }
-        catch(Exception $e){
-            return false;
-        }
-        }
+    }
 
-
-    public function excluir($id_locacao){
+    public function incluir($id_usuario, $id_livro, $data_devolucao_prevista){
         try{
-            $this->con->beginTransaction();
-            $sql = "DELETE FROM locacao WHERE id_locacao = :id_locacao";
+            $id_exemplar = $this->obter_id_exemplar_livro_disponivel($id_livro);
 
-            $stm = $this->con->prepare($sql);
+            $sql = $this->conexao->prepare("INSERT INTO locacao
+                                            (
+                                            id_exemplar,
+                                            id_usuario,
+                                            data_devolucao_prevista
+                                            )
+                                            VALUES (
+                                            :id_exemplar,
+                                            :id_usuario,
+                                            :data_devolucao_prevista
+                                            )");
 
-            $stm->bindValue(":id_locacao",$id_locacao);
-
-            $stm->execute();
-
-            $this->con->commit();   
-            return true;
-        }catch(PDOException $e){
-            $this->con->rollback();   
-            return false;
+            $sql->bindValue(':id_exemplar', $id_exemplar);
+            $sql->bindValue(':id_usuario', $id_usuario);
+            $sql->bindValue(':data_devolucao_prevista', $data_devolucao_prevista);
+            $sql->execute();   
+            return $this->conexao->lastInsertId();           
+        }catch(PDOException $e)
+        {
+           return null;  
+        }catch(Exception $e)
+        {
+           return null;
         }
-        catch(Exception $e){
-            $this->con->rollback();   
-            return false;
+    }
+
+    private function obter_id_exemplar_livro_disponivel($id_livro){
+        try{
+            $sql = $this->conexao->prepare("SELECT exe.id_exemplar
+                                              FROM exemplar exe
+                                             WHERE exe.id_livro = :id_livro
+                                               AND NOT EXISTS (SELECT 1 
+                                                                 FROM locacao lo
+                                                                WHERE lo.id_exemplar = exe.id_exemplar
+                                                                  AND lo.id_status_locacao IN(1, 2))");
+
+            $sql->bindValue(':id_livro', $id_livro);
+            $sql->execute();              
+            $dados = $sql->fetch(PDO::FETCH_ASSOC);   
+
+            if(isset($dados['id_exemplar'])){
+                return $dados['id_exemplar'];
+            }
+            return null;
+        }catch(PDOException $e)
+        {
+            return null;
+        }catch(Exception $e)
+        {
+            return null;
+        }
+    }
+
+    public function devolver_aluguel($id_locacao){
+        try{
+            $sql = $this->conexao->prepare("UPDATE locacao
+                                               SET id_status_locacao = 3,
+                                                   data_devolucao = now()
+                                              WHERE id_locacao = :id_locacao");
+
+            $sql->bindValue(':id_locacao', $id_locacao);
+            $sql->execute();              
+        }catch(PDOException $e)
+        {
+            return null;
+        }catch(Exception $e)
+        {
+            return null;
         }
     }
 }

@@ -325,6 +325,25 @@ class Livro{
         }
     }
 
+     public function obter_livros_disponiveis(){
+        try{
+            $sql = $this->con->query(" SELECT DISTINCT l.id_livro,
+                                                  l.titulo
+                                              FROM livro l
+                                              JOIN exemplar exe ON l.id_livro = exe.id_livro
+                                              WHERE NOT EXISTS (SELECT 1 
+                                                                  FROM locacao lo
+                                                                 WHERE lo.id_exemplar = exe.id_exemplar
+                                                                   AND lo.id_status_locacao IN(1, 2))");
+
+            $dados = $sql->fetchAll(PDO::FETCH_ASSOC);
+            return $dados;
+        }catch(PDOException | Exception $e)
+        {
+            return array();
+        }
+    }
+
     
     public function remover_imagem_banco($id_livro){
         try{

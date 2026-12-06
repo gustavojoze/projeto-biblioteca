@@ -9,21 +9,8 @@
 <body class="bg-gray-900 text-white min-h-screen">
 
 <?php
-require_once '../classes/Locacao.php';
-
-$locacao = new Locacao();
-$locacoes = $locacao->obter();
-
-if(isset($_POST['usuario'])){
-    $nome_usuario = htmlspecialchars($_POST['usuario']);
-    $titulo_livro = htmlspecialchars($_POST['titulo']);
-    $status = htmlspecialchars($_POST['status']);
-    $locacoes = $locacao->obter($nome_usuario, $titulo_livro, $status);
-}
-
-
-
 require_once 'menu.php';
+require_once '../processamento/alugueis_processamento.php';
 ?>
 
 <!-- Breadcrumb -->
@@ -52,7 +39,7 @@ require_once 'menu.php';
       id="usuario"
       name="usuario"
       placeholder="Nome do usuário"
-      value="<?= $nome_usuario ?? ''?>"
+      value="<?= $usuario ?? '' ?>"
       class="w-full md:w-1/4 p-2 rounded bg-gray-800 text-white border border-gray-700"
     />
     <input
@@ -60,7 +47,7 @@ require_once 'menu.php';
       id="livro"
       name="titulo"
       placeholder="Titulo do livro"
-      value="<?= $titulo_livro ?? ''?>"
+      value="<?= $titulo ?? '' ?>"
       class="w-full md:w-1/4 p-2 rounded bg-gray-800 text-white border border-gray-700"
     />
     <select
@@ -69,9 +56,9 @@ require_once 'menu.php';
       class="w-full md:w-1/4 p-2 rounded bg-gray-800 text-white border border-gray-700"
     >
       <option value="">Todos os status</option>
-      <option value="1"> Pendente</option>
-      <option value="2"> Em Atraso</option>
-      <option value="3"> Devolvido</option>
+      <option value="1" <?= $status_locacao == 1 ? 'selected' : ''; ?>>Pendente</option>
+      <option value="2" <?= $status_locacao == 2 ? 'selected' : ''; ?>>Em Atraso</option>
+      <option value="3" <?= $status_locacao == 3 ? 'selected' : ''; ?>>Devolvido</option>
     </select>
     <button
       type="submit"
@@ -84,35 +71,40 @@ require_once 'menu.php';
 
 <!-- Listagem das locações -->
 <main class="p-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
   <?php
-    if(!empty($locacoes)){
-    foreach($locacoes as $lo){
-  ?>
-  <div class="bg-gray-800 hover:bg-gray-700/80 border border-gray-700 rounded-2xl p-4 shadow-md hover:shadow-lg transition-all duration-200 flex gap-4">
-    <img src="../imagens/<?= $lo['imagem_livro'] ?>" alt="Capa do livro" class="w-28 h-40 object-cover rounded-lg border border-gray-700 shadow-sm" />
-    <div class="flex flex-col justify-between w-full">
-      <div>
-        <h2 class="text-lg font-semibold"><?= $lo['nome_usuario'] ?></h2>
-        <p class="text-sm text-gray-400">Livro: <?= $lo['titulo_livro'] ?></p>
-        <p class="text-sm text-gray-400">Data Locação:  <?= $lo['data_locacao'] ?></p>
-        <p class="text-sm text-gray-400">Data Prevista Devolução: <?= $lo['data_devolucao_prevista'] ?></p>
-      </div>
-      <div class="flex items-center gap-2 mt-2">
-        <a href="cadastro_aluguel.php?id=<?= $lo['id_locacao']?>"
-          class="text-blue-400 border border-blue-500 hover:bg-blue-600 hover:text-white px-3 py-1 rounded transition-all duration-150">
-          Editar
-        </a>
-        <span class="text-xs font-medium px-2 py-0.5 rounded-full">
-          <?= $lo['status_locacao_desc'] ?>
-        </span>
+  foreach($locacoes as $loc){
+    ?>
+    <div class="bg-gray-800 hover:bg-gray-700/80 border border-gray-700 rounded-2xl p-4 shadow-md hover:shadow-lg transition-all duration-200 flex gap-4">
+      <img src="../imagens/<?= $loc['imagem'] ?>" alt="Capa do livro" class="w-28 h-40 object-cover rounded-lg border border-gray-700 shadow-sm" />
+      <div class="flex flex-col justify-between w-full">
+        <div>
+          <h2 class="text-lg font-semibold"><?= $loc['usuario'] ?></h2>
+          <p class="text-sm text-gray-400">Livro: <?= $loc['livro'] ?></p>
+          <p class="text-sm text-gray-400">Data Locação: <?= $loc['data_locacao'] ?></p>
+          <p class="text-sm text-gray-400">Data Prevista Devolução: <?= $loc['data_devolucao_prevista'] ?></p>
+        </div>
+        <div class="flex items-center gap-2 mt-2">
+          <a href="cadastro_aluguel.php?id=<?= $loc['id_locacao'] ?>"
+            class="text-blue-400 border border-blue-500 hover:bg-blue-600 hover:text-white px-3 py-1 rounded transition-all duration-150"
+          >
+            Editar
+          </a>
+          <span class="<?= $loc['status_classe']['bg']?> <?= $loc['status_classe']['text']?> text-xs font-medium px-2 py-0.5 rounded-full">
+            <?= $loc['status_locacao_desc'] ?>
+          </span>
+        </div>
       </div>
     </div>
-  </div>
-<?php 
-}}else{
-  echo   '<p> Nenhum dado encontrado.</p>';
-}
-?>
+    <?php
+  } 
+  
+  if(empty($locacoes)){
+    echo 'Nenhum dado encontrado.';
+  }
+  ?>
+  
+
 </main>
 
 </body>
