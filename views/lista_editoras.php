@@ -44,7 +44,7 @@
     <p class="text-gray-400 mt-2">Aqui estão as editoras cadastradas na biblioteca.</p>
 
     <div class="mt-6 flex justify-center space-x-4">
-      <input type="text" maxlength="100" value="" name="nome_editora" placeholder="Filtrar por nome..." class="w-1/3 p-2 rounded bg-gray-700 text-white placeholder-gray-400 border border-gray-600">
+      <input type="text" maxlength="100" value="<?= $nome_editora ?? ''?>" name="nome_editora" placeholder="Filtrar por nome..." class="w-1/3 p-2 rounded bg-gray-700 text-white placeholder-gray-400 border border-gray-600">
       <button type="submit" class="w-full md:w-1/5 bg-blue-600 hover:bg-blue-700 text-white font-semibold p-2 rounded">Pesquisar</button>
     </div>
   </form>
@@ -58,7 +58,7 @@
     <div class="bg-gray-700 hover:bg-gray-600 rounded-lg p-6 shadow-lg">
       <h3 class="text-xl font-semibold mb-4 break-words overflow-hidden"><?= $editora['nome'] ?></h3>
       <p class="text-sm text-gray-400 mb-4">Data de Cadastro: <?= date('d/m/Y', strtotime($editora['data_cadastro']))?></p>
-      <p class="text-sm text-gray-300 mb-4">19</p>
+      <p class="text-sm text-gray-300 mb-4"><?= $editora['total_livros']?> livro(s)</p>
   
     <div class="flex space-x-4">
     <a href="cadastro_editora.php?id=<?=$editora['id_editora']?>" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-1 px-4 rounded">Editar</a>

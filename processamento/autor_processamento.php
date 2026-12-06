@@ -43,6 +43,6 @@ if(isset($_GET['id'])){
 }
 }
 function redirecionarPagina(){
-    header('Location: http://localhost/cursoUdemy/projeto-biblioteca/projetoInicioBiblioteca/projeto_biblioteca_apenas_html/index.php');
+    header('Location: ../views/lista_autores.php');
     exit;
-    }
+}

@@ -44,7 +44,7 @@
     <div class="mt-6 flex justify-center space-x-4">
       <input
         type="text"
-        value=''
+        value='<?= $nome ?? '' ?>'
         name="nome_autor"
         placeholder="Filtrar por nome..."
         class="w-1/3 p-2 rounded bg-gray-700 text-white placeholder-gray-400 border border-gray-600"
@@ -65,8 +65,8 @@
   ?> 
   <div class="bg-gray-700 hover:bg-gray-600 rounded-lg p-6 shadow-lg">
       <h3 class="text-xl font-semibold mb-4 break-words overflow-hidden"><?= $autor['nome'] ?></h3>
-      <p class="text-sm text-gray-400 mb-4"><?= $autor['data_cadastro'] ?></p>
-      <p class="text-sm text-gray-300 mb-4"><?= $autor['total_livro'] ?></p>
+      <p class="text-sm text-gray-400 mb-4">Data de Cadastro:<?=  $autor['data_cadastro'] ?></p>
+      <p class="text-sm text-gray-300 mb-4"><?= $autor['total_livro'] ?> livro(s)</p>
       <div class="flex space-x-4">
         <a href="cadastro_autor.php?id=<?= $autor['id_autor'] ?>" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-1 px-4 rounded">Editar</a>
         <a href="excluir_autor.php?id=<?= $autor['id_autor'] ?>" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-1 px-4 rounded">Excluir</a>

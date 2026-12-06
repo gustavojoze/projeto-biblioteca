@@ -35,19 +35,22 @@ if(isset($_POST['nome_editora'])){
 
         if(!$editora->inserir($nome_editora)){
             $msg_erro = "Não foi possivel inserir";
+        }else{
+            redirecionar_pagina();
         }
 
     }else{
 
         if(!$editora->alterar($id_editora,$nome_editora)){
             $msg_erro = "Não foi possivel alterar o $id_editora";
-        } 
-
+        } else{
+        redirecionar_pagina();
+        }
     }
     
 }
 
  function redirecionar_pagina(){
-    header("Location: http://localhost/cursoUdemy/projeto-biblioteca/projetoInicioBiblioteca/projeto_biblioteca_apenas_html/index.php");
+    header("Location: ../views/lista_editoras.php");
     exit;
  }

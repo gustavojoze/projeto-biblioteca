@@ -27,7 +27,7 @@ require_once 'menu.php';
   <!-- Breadcrumb -->
   <nav class="px-6 py-3 text-sm text-gray-400" aria-label="Breadcrumb">
     <ol class="list-reset flex space-x-2 items-center">
-      <li><a href="/cursoUdemy/projeto-biblioteca/BIBLIOTECA_FINALIZADO/projeto_biblioteca_finalizado/index.php" class="hover:text-white transition">Início</a></li>
+      <li><a href="../index.php" class="hover:text-white transition">Início</a></li>
       <li>/</li>
       <li class="text-gray-300 font-semibold">Usuários</li>
     </ol>

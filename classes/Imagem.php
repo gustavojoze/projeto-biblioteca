@@ -3,7 +3,7 @@ require_once 'Livro.php';
 
 Class Imagem{
 
-    const DIRETORIO_IMAGEM = 'C:/xampp/htdocs/cursoUdemy/projeto-biblioteca/projetoInicioBiblioteca/projeto_biblioteca_apenas_html/imagens/';
+    const DIRETORIO_IMAGEM = '../imagens/';
     
     private $livro;
 
