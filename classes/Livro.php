@@ -114,6 +114,10 @@ class Livro{
                             $id_status, $img){
     try{
         $params = [];
+        if(empty($img)){
+                $img = 'livro.png';
+            }
+            
         $sql = "UPDATE livro 
                 SET titulo = :nome_livro,
                     descricao = :descricao_livro,
@@ -127,7 +131,9 @@ class Livro{
                 WHERE id_livro = :id_livro";
 
         $smt = $this->con->prepare($sql);
-        
+        if($isbn_livro === ''){
+            $isbn_livro = null;
+        }
         $params = [
             ":nome_livro"=>$nome_livro,
             ":descricao_livro"=>$descricao_livro,
@@ -142,7 +148,7 @@ class Livro{
         ];
 
         $smt->execute($params);
-
+      
         return true;
     }catch(PDOException $e){
         return false;
@@ -157,6 +163,9 @@ class Livro{
                                 $id_status, $img){
         try{
             $params = [];
+            if(empty($img)){
+                $img = 'livro.png';
+            }
             $sql = "INSERT INTO livro(  titulo,
                                         descricao,
                                         id_autor,
@@ -179,7 +188,11 @@ class Livro{
                         )";
 
             $smt = $this->con->prepare($sql);
-            
+           
+            if($isbn_livro === ''){
+                $isbn_livro = null;
+            }
+           
             $params = [
                 ":nome_livro"=>$nome_livro,
                 ":descricao_livro"=>$descricao_livro,
@@ -194,7 +207,7 @@ class Livro{
 
             $smt->execute($params);
 
-            return true;
+            return $this->con->lastInsertId();
         }catch(PDOException $e){
             echo $e->getCode();
             return false;

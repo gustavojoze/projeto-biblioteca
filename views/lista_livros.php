@@ -106,7 +106,7 @@ require_once 'menu.php';
           <h2 class="text-lg font-semibold"><?= $li['titulo'] ?></h2>
           <p class="text-sm text-gray-400">Autor: <?= $li['nome_autor'] ?></p>
           <p class="text-sm text-gray-400">Editora: <?= $li['nome_editora'] ?></p>
-          <p class="text-sm text-gray-400">Categoria:<?= $li['categoria'] ?></p>
+          <p class="text-sm text-gray-400">Categoria: <?= $li['categoria'] ?></p>
         </div>
         <div class="flex items-center gap-2 mt-2">
           <?php if($livro->vrf_livro_disponivel($li['id_livro'])){ ?>

@@ -90,11 +90,17 @@
             <span class="text-gray-400">Categoria:</span>
             <p class="text-white font-medium"><?= $categoria ?? '' ?></p>
           </div>
-          <div>
-            <span class="text-gray-400">ISBN:</span>
-              <p class="text-white font-medium"><?= $ISBN ?? '' ?></p>
-            </div>
-          <div>
+          <?php 
+          if(!empty($ISBN)){
+          ?>
+            <div>
+              <span class="text-gray-400">ISBN:</span>
+                <p class="text-white font-medium"><?= $ISBN ?? '' ?></p>
+              </div>
+            <div>
+            <?php 
+            }
+            ?>
             <span class="text-gray-400">Status:</span>
             <p class="text-white font-medium"><?= $status_desc ?? '' ?></p>
           </div>

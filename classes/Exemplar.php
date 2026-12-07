@@ -14,13 +14,13 @@ public function obter_exemplar_livro($id_livro){
    try{ 
         $sql = "SELECT id_exemplar,
                        codigo,
-                       DATE_FORMAT(data_cadastro,'%d/%m/%y') AS data_cadastro,
+                       DATE_FORMAT(data_cadastro,'%d/%m/%Y') AS data_cadastro,
                        id_livro,
                        CASE WHEN (SELECT id_locacao FROM locacao l 
                        WHERE l.id_exemplar = e.id_exemplar 
                        AND l.id_status_locacao <> 3)  IS NOT NULL
-                       THEN 'Indisponivel'
-                       ELSE 'Disponivel' END AS status_locacao
+                       THEN 'Indisponível'
+                       ELSE 'Disponível' END AS status_locacao
                 FROM exemplar e
                 WHERE id_livro = :id_livro ";
 

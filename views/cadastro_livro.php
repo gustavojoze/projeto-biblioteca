@@ -81,10 +81,10 @@
           <?php 
             foreach($autores as $aut){
           ?>
-          <option value="<?= $aut['id_autor'] ?>"
-          <?= $id_autor ?? '' == $aut['id_autor'] ? 'selected' : '' ?>
-          >
-          <?= $aut['nome'] ?></option>
+        <option value="<?= $aut['id_autor'] ?>"
+        <?= isset($id_autor) && $id_autor == $aut['id_autor'] ? 'selected' : '' ?>
+        >
+        <?= $aut['nome'] ?></option>
           <?php 
             }
           ?>
@@ -169,8 +169,8 @@
           required
           class="w-full p-3 rounded-md bg-gray-700 text-white border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
         >
-          <option value="1" <?= $status_desc ?? '' == 'Ativo'? 'selected' : ''   ?>>Ativo</option>
-          <option value="0" <?= $status_desc ?? ''== 'Inativo'? 'selected' : ''   ?>>Inativo</option>
+         <option value="1" <?= isset($status_desc) && $status_desc == 'Ativo' ? 'selected' : '' ?>>Ativo</option>
+         <option value="0" <?= isset($status_desc) && $status_desc == 'Inativo' ? 'selected' : '' ?>>Inativo</option>
         </select>
       </div>
 
