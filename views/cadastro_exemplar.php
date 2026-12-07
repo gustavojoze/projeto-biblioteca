@@ -13,6 +13,11 @@
 
   <!-- Conteúdo -->
   <main class="p-6 max-w-3xl mx-auto">
+    <?php
+    if(isset($_GET['erro']) && $_GET['erro'] == 1){
+        $msg_erro = 'Código exemplar já cadastrado.';
+    }
+    ?>
     <?php 
     if(!empty($msg_erro)){
       ?>

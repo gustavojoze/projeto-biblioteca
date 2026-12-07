@@ -3,16 +3,16 @@ require_once 'Conexao.php';
 
 class Locacao{
 
-    private $conexao;
+    private $con;
 
     public function __construct()
     {
-        $this->conexao = Conexao::getConexao();
+        $this->con = Conexao::getConexao();
     }
 
     public function obter_id_usuario($id_usuario){
          try{
-            $sql = $this->conexao->prepare("SELECT DATE_FORMAT(l.data_locacao, '%d/%m/%Y') AS data_locacao,
+            $sql = $this->con->prepare("SELECT DATE_FORMAT(l.data_locacao, '%d/%m/%Y') AS data_locacao,
                                                    DATE_FORMAT(l.data_devolucao, '%d/%m/%Y') AS data_devolucao,
                                                    l.id_status_locacao,
                                                    li.imagem,
@@ -76,7 +76,7 @@ class Locacao{
 
             $sql .= " ORDER BY l.data_locacao DESC LIMIT 100";
             
-            $stmt = $this->conexao->prepare($sql);
+            $stmt = $this->con->prepare($sql);
             $stmt->execute($params);
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -91,7 +91,7 @@ class Locacao{
 
     public function obter_id($id_locacao){
         try{
-            $sql = $this->conexao->prepare("SELECT l.id_locacao,
+            $sql = $this->con->prepare("SELECT l.id_locacao,
                                                    DATE_FORMAT(l.data_devolucao, '%d/%m/%Y') AS data_devolucao,
                                                    DATE_FORMAT(l.data_devolucao_prevista, '%d/%m/%Y') AS data_devolucao_prevista,
                                                    DATE_FORMAT(l.data_locacao, '%d/%m/%Y') AS data_locacao,
@@ -126,7 +126,7 @@ class Locacao{
         try{
             $id_exemplar = $this->obter_id_exemplar_livro_disponivel($id_livro);
 
-            $sql = $this->conexao->prepare("INSERT INTO locacao
+            $sql = $this->con->prepare("INSERT INTO locacao
                                             (
                                             id_exemplar,
                                             id_usuario,
@@ -142,7 +142,7 @@ class Locacao{
             $sql->bindValue(':id_usuario', $id_usuario);
             $sql->bindValue(':data_devolucao_prevista', $data_devolucao_prevista);
             $sql->execute();   
-            return $this->conexao->lastInsertId();           
+            return $this->con->lastInsertId();           
         }catch(PDOException $e)
         {
            return null;  
@@ -154,7 +154,7 @@ class Locacao{
 
     private function obter_id_exemplar_livro_disponivel($id_livro){
         try{
-            $sql = $this->conexao->prepare("SELECT exe.id_exemplar
+            $sql = $this->con->prepare("SELECT exe.id_exemplar
                                               FROM exemplar exe
                                              WHERE exe.id_livro = :id_livro
                                                AND NOT EXISTS (SELECT 1 
@@ -181,7 +181,7 @@ class Locacao{
 
     public function devolver_aluguel($id_locacao){
         try{
-            $sql = $this->conexao->prepare("UPDATE locacao
+            $sql = $this->con->prepare("UPDATE locacao
                                                SET id_status_locacao = 3,
                                                    data_devolucao = now()
                                               WHERE id_locacao = :id_locacao");

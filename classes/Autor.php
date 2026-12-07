@@ -113,7 +113,23 @@ class Autor{
     }
     
 
+   public function obter_total(){
+        try{
+            $sql = $this->con->query(" SELECT COUNT(1) AS total
+                                            FROM autor
+                                            ");
 
+            $dados = $sql->fetch(PDO::FETCH_ASSOC);
+
+            if(isset($dados['total'])){
+                return $dados['total'];
+            }
+    
+        }catch(PDOException | Exception $e)
+        {
+            return array();
+        }
+    }
 
 
 }

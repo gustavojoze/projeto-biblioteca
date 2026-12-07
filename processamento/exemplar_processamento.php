@@ -32,16 +32,18 @@ if(isset($_GET['id_livro'])){
 }
 
 if(!empty($_POST['codigo_exemplar'])){
-     $codigo_exemplar = htmlspecialchars($_POST['codigo_exemplar']);
+    $codigo_exemplar = htmlspecialchars($_POST['codigo_exemplar']);
 
-    if($exemplar->inserir($codigo_exemplar,$id_livro)){
-        header("Location: ../views/ficha_livro.php?id=". $id_livro);
+    // Já existe? Volta para o formulário com ?erro=1 (igual à referência)
+    if($exemplar->vrf_exemplar_existe($codigo_exemplar)){
+        header("Location: cadastro_exemplar.php?id_livro=" . $id_livro . "&erro=1");
         exit;
     }
-    else{   
-        $msg_erro="Não foi possivel inserir $codigo_exemplar";
-        if($exemplar->vrf_exemplar_existe($codigo_exemplar)){
-            $msg_erro="Codigo existente no banco, tente com outro.";
-        }
+
+    if($exemplar->inserir($codigo_exemplar, $id_livro)){
+        header("Location: ../views/ficha_livro.php?id=" . $id_livro);
+        exit;
     }
+
+    $msg_erro = "Não foi possível inserir o exemplar.";
 }

@@ -305,5 +305,6 @@ class Usuario{
             return 0;
         }
     }
+    
 
 }

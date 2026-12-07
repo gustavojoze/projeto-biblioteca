@@ -1,3 +1,24 @@
+<?php 
+require_once 'classes/Rotinas.php';
+require_once 'classes/Livro.php';
+require_once 'classes/Autor.php';
+require_once 'classes/Categoria.php';
+require_once 'classes/Usuario.php';
+
+$rotina = new Rotinas();
+$livro = new Livro();
+$autor = new Autor();
+$categoria = new Categoria();
+$usuario = new Usuario();
+
+$rotina->executar_rotina('atualizacao_atrasos');
+$total_livros = $livro->obter_total();
+$total_autores = $autor->obter_total();
+$total_categorias = $categoria->obter_total();
+$total_usuarios = $usuario->obter_total();
+?>
+
+
 <!DOCTYPE html>
 <html lang="pt-BR" >
 <head>
@@ -26,7 +47,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-12v12a2 2 0 01-2 2H8a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2z" />
           </svg>
         </div>
-        <h2 class="text-3xl font-bold">10</h2>
+        <h2 class="text-3xl font-bold"><?= $total_livros ?></h2>
         <p class="uppercase tracking-widest text-sm text-blue-200">Livros cadastrados</p>
       </div>
       <div class="bg-gradient-to-r from-indigo-700 to-indigo-500 rounded-xl p-6 shadow-lg flex flex-col items-center">
@@ -36,7 +57,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5M16.5 3.5l4 4M12 19l7-7" />
           </svg>
         </div>
-        <h2 class="text-3xl font-bold">10</h2>
+        <h2 class="text-3xl font-bold"><?= $total_autores ?></h2>
         <p class="uppercase tracking-widest text-sm text-indigo-200">Autores cadastrados</p>
       </div>
       <div class="bg-gradient-to-r from-purple-700 to-purple-500 rounded-xl p-6 shadow-lg flex flex-col items-center">
@@ -46,7 +67,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 7v10a2 2 0 002 2h6a2 2 0 002-2V7h-4l-4-4z" />
           </svg>
         </div>
-        <h2 class="text-3xl font-bold">10</h2>
+        <h2 class="text-3xl font-bold"><?= $total_categorias ?></h2>
         <p class="uppercase tracking-widest text-sm text-purple-200">Categorias cadastradas</p>
       </div>
       <div class="bg-gradient-to-r from-teal-700 to-teal-500 rounded-xl p-6 shadow-lg flex flex-col items-center">
@@ -56,7 +77,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A7.966 7.966 0 0112 15a7.966 7.966 0 016.879 2.804M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
         </div>
-        <h2 class="text-3xl font-bold">10</h2>
+        <h2 class="text-3xl font-bold"><?= $total_usuarios ?></h2>
         <p class="uppercase tracking-widest text-sm text-teal-200">Usuários cadastrados</p>
       </div>
     </section>

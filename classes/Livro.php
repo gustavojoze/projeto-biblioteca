@@ -356,6 +356,23 @@ class Livro{
             return array();
         }
     }
+    public function obter_total(){
+        try{
+            $sql = $this->con->query(" SELECT COUNT(1) AS total
+                                            FROM livro l
+                                            ");
+
+            $dados = $sql->fetch(PDO::FETCH_ASSOC);
+
+            if(isset($dados['total'])){
+                return $dados['total'];
+            }
+    
+        }catch(PDOException | Exception $e)
+        {
+            return array();
+        }
+    }
 
     
     public function remover_imagem_banco($id_livro){
