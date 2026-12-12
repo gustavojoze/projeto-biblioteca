@@ -1,0 +1,30 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - docker/db.env
+    volumes:
+      - ./imagens:/var/www/html/imagens
+    command: php -S 0.0.0.0:8080 -t /var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    env_file:
+      - docker/db.env
+    command: --default-time-zone=-03:00
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./banco_de_dados/tabelas.sql:/docker-entrypoint-initdb.d/01-tabelas.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db_data:

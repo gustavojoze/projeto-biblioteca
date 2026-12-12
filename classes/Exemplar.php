@@ -44,9 +44,7 @@ public function obter_id_livro($id_exemplar){
         $stm->bindValue(":id_exemplar",$id_exemplar);
         $stm->execute();
         $id_livro = $stm->fetch(PDO::FETCH_ASSOC);
-        //Daria este erro sem o ?? null
-        // excluir_exemplar.php?id=9999
-        // → Warning: Trying to access array offset on value of type bool ... line 47
+
 
         return $id_livro['id_livro']??null;
     }
