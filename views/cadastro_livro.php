@@ -1,3 +1,6 @@
+<?php
+require_once '../processamento/livro_processamento.php';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,10 +12,7 @@
 <body class="bg-gray-900 text-white min-h-screen font-sans">
 
   <?php
-   
-    require_once '../processamento/livro_processamento.php';
     require_once 'menu.php';
-
   ?>
   
   <section class="p-4 max-w-4xl mx-auto">

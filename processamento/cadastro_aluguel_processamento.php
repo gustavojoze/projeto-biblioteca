@@ -15,12 +15,14 @@ if(isset($_GET['id']))
 
   if(!is_numeric($id_locacao)){
     header('Location: lista_alugueis.php');
+    exit;
   }
 
   $dados_locacao = $locacao->obter_id($id_locacao);
 
   if(empty($dados_locacao)){
     header('Location: lista_alugueis.php');
+    exit;
   }
 
   extract($dados_locacao);
@@ -34,6 +36,7 @@ if(isset($_POST['devolver'])){
     $locacao->devolver_aluguel($id_locacao);
 
     header('Location: cadastro_aluguel.php?id='.$id_locacao);
+    exit;
 }
 
 if(isset($_POST['salvar'])){
@@ -44,6 +47,7 @@ if(isset($_POST['salvar'])){
 
     if(!is_numeric($id_livro) || !is_numeric($id_usuario)){
         header('Location: lista_alugueis.php');
+        exit;
     }
 
     if(strtotime($data_devolucao_prevista) < strtotime(date('Y-m-d'))){
@@ -57,6 +61,7 @@ if(isset($_POST['salvar'])){
             $msg_erro = 'Falha no cadastro do aluguel';
         }else{
             header('Location: cadastro_aluguel.php?id='.$id_locacao);
+            exit;
         }
     }
 }

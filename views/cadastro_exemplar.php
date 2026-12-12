@@ -1,3 +1,6 @@
+<?php
+require_once '../processamento/exemplar_processamento.php';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,7 +10,6 @@
 </head>
 <body class="bg-gray-900 text-white min-h-screen">
   <?php
-    require_once '../processamento/exemplar_processamento.php';
     require_once 'menu.php';
   ?>
 

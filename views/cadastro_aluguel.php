@@ -1,3 +1,6 @@
+<?php
+require_once '../processamento/cadastro_aluguel_processamento.php';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,7 +13,6 @@
 
 <?php
 require_once 'menu.php';
-require_once '../processamento/cadastro_aluguel_processamento.php';
 ?>
   <?php
   if(!empty($msg_erro)){

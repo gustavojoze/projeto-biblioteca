@@ -1,13 +1,3 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ficha do Usuário</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gray-900 text-white min-h-screen">
-
 <?php
 require_once '../classes/Usuario.php';
 require_once '../classes/Locacao.php';
@@ -23,6 +13,7 @@ if(isset($_GET['id']) && is_numeric($_GET['id']))
 
   if(empty($dados_usuario)){
     header('Location: lista_usuarios.php');
+    exit;
   }
   extract($dados_usuario);
 
@@ -30,10 +21,21 @@ if(isset($_GET['id']) && is_numeric($_GET['id']))
   
 }else{
   header('Location: lista_usuarios.php');
+  exit;
 }
+?>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ficha do Usuário</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
 
+<?php
 require_once 'menu.php';
-
 ?>
 
   <!-- Ficha do usuário -->

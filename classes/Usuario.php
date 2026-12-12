@@ -79,6 +79,10 @@ class Usuario{
             $sql->execute();              
             $dados = $sql->fetch(PDO::FETCH_ASSOC);   
 
+            if (!$dados) {
+                return array();
+            }
+
             $dados['telefone'] = $this->formatar_telefone($dados['telefone']);
             $dados['cpf_formatado'] = $this->formatar_cpf($dados['cpf']);
 

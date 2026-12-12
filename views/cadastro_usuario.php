@@ -1,3 +1,6 @@
+<?php
+require_once '../processamento/usuario_processamento.php';
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,7 +12,6 @@
 <body class="bg-gray-900 text-white min-h-screen font-sans">
 
   <?php
-    require_once '../processamento/usuario_processamento.php';
     require_once 'menu.php';
   ?>
   
