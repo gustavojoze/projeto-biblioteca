@@ -161,8 +161,16 @@ require_once __DIR__ . '/../menu.php';
             Salvar
           </button>
           <?php
-        } ?>
-
+        } elseif(!empty($id_locacao) && $id_status_locacao == 3){
+        ?>
+          <button type="submit"
+                  formaction="/index.php?pagina=locacoes&acao=deletar&id=<?= $id_locacao ?>"
+                  class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition" name="deletar">
+            Deletar
+          </button>
+        <?php 
+        }
+        ?>
       </div>
 
       

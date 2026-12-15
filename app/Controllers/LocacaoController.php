@@ -159,6 +159,30 @@ class LocacaoController
         $this->redirecionar('/index.php?pagina=locacoes&acao=show&id=' . $id);
     }
 
+     public function deletar()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirecionar('/index.php?pagina=locacoes&acao=index');
+        }
+
+        $id = $_GET['id'] ?? '';
+
+        if (!is_numeric($id)) {
+            $this->redirecionar('/index.php?pagina=locacoes&acao=index');
+        }
+
+        $registro = $this->locacao->obter_id($id);
+
+        // Só permite excluir locação já devolvida (status 3).
+        if (empty($registro) || $registro['id_status_locacao'] != 3) {
+            $this->redirecionar('/index.php?pagina=locacoes&acao=index');
+        }
+
+        $this->locacao->excluir_devolvido($id);
+
+        $this->redirecionar('/index.php?pagina=locacoes&acao=index');
+    }
+
     private function redirecionar($destino)
     {
         header('Location: ' . $destino);

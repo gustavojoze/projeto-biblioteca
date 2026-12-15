@@ -253,6 +253,10 @@ switch ($pagina) {
                 $controller->devolver();
                 break;
 
+            case 'deletar':
+                $controller->deletar();
+                break;
+
             default:
                 http_response_code(404);
                 echo 'Ação não encontrada.';

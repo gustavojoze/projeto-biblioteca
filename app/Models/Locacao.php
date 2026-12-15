@@ -201,4 +201,19 @@ class Locacao{
             return null;
         }
     }
+
+   public function excluir_devolvido($id_locacao){
+        try{
+            $sql = $this->con->prepare("DELETE FROM locacao WHERE id_locacao = :id_locacao");
+
+            $sql->bindValue(':id_locacao', $id_locacao);
+            $sql->execute();              
+        }catch(PDOException $e)
+        {
+            return null;
+        }catch(Exception $e)
+        {
+            return null;
+        }
+    }
 }
