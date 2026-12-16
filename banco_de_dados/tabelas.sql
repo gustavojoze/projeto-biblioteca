@@ -202,61 +202,61 @@ INSERT INTO livro (
 (
     'Dom Casmurro',
     'Romance clássico da literatura brasileira que narra a história de Bentinho e Capitu.',
-    1, 1, 1, '9788535910663', 1, 1899, 'dom-casmurro.jpg'
+    1, 1, 1, '0306406152', 1, 1899, null
 ),
 
 (
     'Harry Potter e a Pedra Filosofal',
     'Primeiro livro da saga Harry Potter, apresentando o mundo da magia.',
-    2, 2, 2, '9788532530783', 1, 1997, 'harry-potter.jpg'
+    2, 2, 2, '013110362X', 1, 1997, null
 ),
 
 (
     '1984',
     'Uma distopia sobre vigilância, manipulação da informação e regimes totalitários.',
-    3, 1, 9, '9788535914849', 1, 1949, '1984.jpg'
+    3, 1, 9, '020161622X', 1, 1949, null
 ),
 
 (
     'O Senhor dos Anéis: A Sociedade do Anel',
     'Uma jornada épica pela Terra-média para destruir o Um Anel.',
-    4, 6, 2, '9788595084759', 1, 1954, 'senhor-dos-aneis.jpg'
+    4, 6, 2, '0596007124', 1, 1954, null
 ),
 
 (
     'A Hora da Estrela',
     'Romance que acompanha a trajetória de Macabéa, uma jovem nordestina no Rio de Janeiro.',
-    5, 1, 1, '9786555320357', 1, 1977, 'hora-da-estrela.jpg'
+    5, 1, 1, '0471958697', 1, 1977, null
 ),
 
 (
     'O Iluminado',
     'Uma família enfrenta acontecimentos sobrenaturais em um hotel isolado.',
-    6, 3, 4, '9788581050486', 1, 1977, 'o-iluminado.jpg'
+    6, 3, 4, '9780306406157', 1, 1977, null
 ),
 
 (
     'Percy Jackson e o Ladrão de Raios',
     'Um jovem descobre ser filho de um deus grego e embarca em uma grande aventura.',
-    7, 3, 8, '9788580575397', 1, 2005, 'percy-jackson.jpg'
+    7, 3, 8, '9780131103627', 1, 2005, null
 ),
 
 (
     'Assassinato no Expresso do Oriente',
     'Hercule Poirot investiga um assassinato ocorrido durante uma viagem de trem.',
-    8, 4, 5, '9788595081512', 1, 1934, 'expresso-oriente.jpg'
+    8, 4, 5, '9780201616224', 1, 1934, null
 ),
 
 (
     'A Metamorfose',
     'Uma narrativa sobre alienação e transformação, protagonizada por Gregor Samsa.',
-    9, 5, 7, '9788501017556', 1, 1915, 'metamorfose.jpg'
+    9, 5, 7, '9780596007126', 1, 1915, null
 ),
 
 (
     'Sapiens: Uma Breve História da Humanidade',
     'Uma análise da evolução histórica e cultural da humanidade.',
-    10, 3, 6, '9788525432186', 1, 2011, 'sapiens.jpg'
+    10, 3, 6, '9780471958697', 1, 2011, null
 );
 
 
@@ -299,7 +299,7 @@ INSERT INTO usuario (
 
 (
     'Gustavo Santana',
-    '12345678901',
+    '84287409094',
     'gustavo@email.com',
     '11987654321',
     'São Paulo - SP',
@@ -308,7 +308,7 @@ INSERT INTO usuario (
 
 (
     'Mariana Oliveira',
-    '23456789012',
+    '25080522054',
     'mariana@email.com',
     '11987654322',
     'Santo André - SP',
@@ -317,7 +317,7 @@ INSERT INTO usuario (
 
 (
     'Lucas Ferreira',
-    '34567890123',
+    '15096443000',
     'lucas@email.com',
     '11987654323',
     'São Bernardo do Campo - SP',
@@ -326,7 +326,7 @@ INSERT INTO usuario (
 
 (
     'Ana Beatriz Costa',
-    '45678901234',
+    '27640019087',
     'ana@email.com',
     '11987654324',
     'São Paulo - SP',
@@ -335,7 +335,7 @@ INSERT INTO usuario (
 
 (
     'Rafael Almeida',
-    '56789012345',
+    '67131681083',
     'rafael@email.com',
     '11987654325',
     'Diadema - SP',
@@ -344,7 +344,7 @@ INSERT INTO usuario (
 
 (
     'Camila Santos',
-    '67890123456',
+    '53763233075',
     'camila@email.com',
     '11987654326',
     'São Paulo - SP',
@@ -353,7 +353,7 @@ INSERT INTO usuario (
 
 (
     'Pedro Henrique Lima',
-    '78901234567',
+    '19223053080',
     'pedro@email.com',
     '11987654327',
     'Santo André - SP',

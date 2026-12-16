@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Listagem de Autores</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+  <?php
+  require_once __DIR__ . '/../menu.php';
+  ?>
+  <!-- Breadcrumb -->
+  <nav class="px-6 py-3 text-sm text-gray-400" aria-label="Breadcrumb">
+    <ol class="list-reset flex space-x-2">
+      <li><a href="/index.php" class="hover:text-white">Início</a></li>
+      <li>/</li>
+      <li class="text-gray-300">Autores</li>
+    </ol>
+  </nav>
+
+  <!-- Botão Novo -->
+  <section class="px-6 py-2 flex justify-end">
+    <a href="/index.php?pagina=autores&acao=create" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded shadow">
+      Novo
+    </a>
+  </section>
+
+  <!-- Título e Filtros -->
+  <form class="p-6 text-center" method="POST" action="/index.php?pagina=autores&acao=index">
+    <h2 class="text-2xl font-semibold">Autores Cadastrados</h2>
+    <p class="text-gray-400 mt-2">Aqui estão os autores cadastrados na biblioteca.</p>
+
+    <!-- Filtros -->
+    <div class="mt-6 flex justify-center space-x-4">
+      <input
+        type="text"
+        value='<?= $nome ?? '' ?>'
+        name="nome_autor"
+        placeholder="Filtrar por nome..."
+        class="w-1/3 p-2 rounded bg-gray-700 text-white placeholder-gray-400 border border-gray-600"
+      />
+      <button
+        type="submit"
+        class="w-full md:w-1/5 bg-blue-600 hover:bg-blue-700 text-white font-semibold p-2 rounded"
+      >
+        Pesquisar
+      </button>
+    </div>
+  </form>
+
+  <!-- Lista de Autores -->
+  <section class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+  <?php
+    foreach($autores as $autor){
+  ?>
+  <div class="bg-gray-700 hover:bg-gray-600 rounded-lg p-6 shadow-lg">
+      <h3 class="text-xl font-semibold mb-4 break-words overflow-hidden"><?= $autor['nome'] ?></h3>
+      <p class="text-sm text-gray-400 mb-4">Data de Cadastro: <?= $autor['data_cadastro'] ?></p>
+      <p class="text-sm text-gray-300 mb-4"><?= $autor['total_livro'] ?> livro(s)</p>
+      <div class="flex space-x-4">
+        <a href="/index.php?pagina=autores&acao=edit&id=<?= $autor['id_autor'] ?>" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-1 px-4 rounded">Editar</a>
+        <a href="/index.php?pagina=autores&acao=destroy&id=<?= $autor['id_autor'] ?>" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-1 px-4 rounded">Excluir</a>
+      </div>
+    </div>
+    <?php
+     }
+    ?>
+  </section>
+  <?php if(empty($autores)){?>
+  <!-- Mensagem se nenhum autor encontrado -->
+  <p style="text-align: center;">Dados não encontrados.</p>
+  <?php }?>
+</body>
+</html>
