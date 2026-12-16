@@ -319,10 +319,6 @@ class Livro{
         return false;
     }
 
-    /**
-     * Verifica se o ISBN já pertence a outro livro.
-     * $id_ignorar é usado na alteração para não comparar o livro com ele mesmo.
-     */
     public function isbn_em_uso($isbn, $id_ignorar = null){
         try{
             $sql = "SELECT COUNT(1) AS total FROM livro WHERE ISBN = :isbn";
