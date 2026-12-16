@@ -168,52 +168,6 @@ projeto-biblioteca/
 └── imagens/                   # Capas enviadas (bind mount no Docker)
 ```
 
-### Fluxo de uma requisição
-
-Exemplo: listar livros.
-
-```
-GET /index.php?pagina=livros&acao=index
-  → index.php: case 'livros' → case 'index'
-  → LivroController::index()
-      → Livro::obter()               (SELECT ...)
-      → Imagem::nome_arquivo()       (resolve capa / fallback)
-  → require views/livros/index.php
-```
-
-### Como o botão aciona o Controller
-
-O formulário envia `pagina` e `acao` na URL; o `index.php` usa esses valores no `switch`:
-
-```php
-$pagina = $_GET['pagina'] ?? 'dashboard';
-$acao   = $_GET['acao']   ?? 'index';
-
-switch ($pagina) {
-    case 'livros':
-        $controller = new LivroController();
-        switch ($acao) {
-            case 'index': $controller->index(); break;
-            case 'store': $controller->store(); break;
-            // ...
-        }
-        break;
-}
-```
-
-> O `name` de um botão (`<button name="deletar">`) vira apenas um campo do `POST`. Quem escolhe o método do Controller é o parâmetro **`acao` da URL**. Para um botão apontar para outra ação, usa-se `formaction` (como no botão *Deletar* de locações).
-
-### Convenções adotadas
-
-- Namespace `App\` mapeado para `app/` (`autoload.php`).
-- Classes, métodos e variáveis em português.
-- Controllers instanciam Models diretamente no construtor (sem DI/Repository).
-- Redirecionamentos com `header('Location: ...')` + `exit`.
-- Links de navegação sempre **root-absolute** (`/index.php?...`).
-- Regras e mensagens preservadas do sistema original.
-
----
-
 ## 🛣 Rotas
 
 Todas as rotas passam por `index.php`. O formato é:
@@ -303,53 +257,6 @@ Ações inexistentes retornam **HTTP 404** com a mensagem `Ação não encontrad
 | GET | `?pagina=editoras&acao=destroy&id=<id>` | Excluir (com cascata manual) |
 
 > Exclusões usam **GET** por herança do sistema original. Não há CSRF nem confirmação — veja [Limitações conhecidas](#-limitações-conhecidas).
-
----
-
-## 🗄 Banco de dados
-
-Banco: `projeto_biblioteca` (MySQL 8.0, InnoDB, `utf8mb4`). O schema e o seed ficam em `banco_de_dados/tabelas.sql` e são aplicados automaticamente na **primeira** subida do container do MySQL.
-
-### Relacionamentos
-
-```mermaid
-erDiagram
-    AUTOR         ||--o{ LIVRO        : escreve
-    CATEGORIA     ||--o{ LIVRO        : classifica
-    EDITORA       |o--o{ LIVRO        : publica
-    LIVRO         ||--o{ EXEMPLAR     : possui
-    EXEMPLAR      ||--o{ LOCACAO      : "é alugado em"
-    USUARIO       ||--o{ LOCACAO      : realiza
-    STATUS_LOCACAO ||--o{ LOCACAO     : define
-```
-
-### Tabelas
-
-| Tabela | Principais colunas | Observações |
-|---|---|---|
-| `livro` | `id_livro`, `titulo`, `descricao`, `id_autor`, `id_editora`, `id_categoria`, `ISBN`, `status`, `ano_publicacao`, `imagem` | `ISBN` único; `status` 1 = Ativo, 0 = Inativo |
-| `exemplar` | `id_exemplar`, `codigo`, `id_livro` | `codigo` único |
-| `locacao` | `id_locacao`, `id_exemplar`, `id_usuario`, `data_locacao`, `data_devolucao_prevista`, `data_devolucao`, `id_status_locacao` | status 1 = Alugado, 2 = Atrasado, 3 = Devolvido |
-| `usuario` | `id_usuario`, `nome`, `cpf`, `email`, `telefone`, `endereco`, `status` | `cpf` e `email` únicos |
-| `autor` | `id_autor`, `nome` | |
-| `categoria` | `id_categoria`, `descricao` | |
-| `editora` | `id_editora`, `nome` | |
-| `status_locacao` | `id_status_locacao`, `descricao` | 1/2/3 |
-| `controle_rotinas` | `rotina`, `ultima_execucao` | Evita repetir rotinas no mesmo dia |
-
-### Chaves estrangeiras e cascatas
-
-| FK | Regra |
-|---|---|
-| `livro.id_autor` → `autor` | `ON DELETE CASCADE` |
-| `livro.id_categoria` → `categoria` | `ON DELETE CASCADE` |
-| `livro.id_editora` → `editora` | `ON DELETE SET NULL` |
-| `exemplar.id_livro` → `livro` | `ON DELETE CASCADE` |
-| `locacao.id_exemplar` → `exemplar` | `ON DELETE CASCADE` |
-| `locacao.id_usuario` → `usuario` | `ON DELETE CASCADE` |
-| `locacao.id_status_locacao` → `status_locacao` | `NO ACTION` |
-
-> **Atenção:** excluir um livro apaga em cascata seus exemplares e **todo o histórico de locações** (inclusive devolvidas). Excluir um usuário apaga o histórico de locações dele. Para preservar histórico, veja o [Roadmap](#-roadmap).
 
 ---
 
@@ -447,82 +354,6 @@ docker compose up --build
 ```
 
 A pasta `imagens/` é um **bind mount** (`./imagens:/var/www/html/imagens`), então uploads persistem entre rebuilds.
-
-### 5. Recriar o banco (⚠️ apaga todos os dados)
-
-```bash
-docker compose down -v
-docker compose up --build
-```
-
-O `-v` remove o volume `db_data`; o `tabelas.sql` é executado novamente.
-
-### Executar fora do Docker (opcional)
-
-Com PHP 8.2 + extensão `pdo_mysql` e um MySQL local:
-
-1. Aponte `DB_HOST`/`DB_PORT` no `.env` para o MySQL local.
-2. Importe `banco_de_dados/tabelas.sql`.
-3. Rode `php -S localhost:8080 -t .` na raiz do projeto.
-
----
-
-## 🌱 Dados de exemplo
-
-O seed (`banco_de_dados/tabelas.sql`) cria:
-
-- **7 editoras**, **10 autores**, **10 categorias**.
-- **10 livros** clássicos (Dom Casmurro, 1984, Harry Potter, O Senhor dos Anéis, etc.).
-- **16 exemplares** (`EX-0001` a `EX-0016`).
-- **7 usuários** (6 ativos).
-- **7 locações**: 3 alugadas, 2 atrasadas e 2 devolvidas.
-- Status de locação: `1 Alugado`, `2 Atrasado`, `3 Devolvido`.
-
-As capas dos livros do seed não acompanham os arquivos de imagem; nesse caso a aplicação exibe `imagens/livro.png` como fallback (sem alterar o dado no banco).
-
----
-
-## 🖼 Upload de imagens
-
-- Formatos: qualquer arquivo cujo MIME comece com `image/`.
-- Limite: **10 MB** por arquivo (`docker/php/uploads.ini`), `post_max_size` de 12 MB.
-- Nome gerado com `uniqid()` + extensão original (evita colisão e sobrescrita).
-- Pasta: `imagens/` (bind mount no Docker).
-- Ao trocar a capa, o arquivo antigo é removido.
-- Ao excluir o livro, a capa física também é removida (exceto `livro.png`).
-- Se o arquivo da capa não existir em disco, a view exibe `livro.png` (fallback).
-- Upload é opcional; sem imagem, o livro usa `livro.png`.
-
----
-
-## ⚠️ Limitações conhecidas
-
-Este projeto tem fins didáticos e algumas decisões conscientes:
-
-- **Sem autenticação/autorização** — qualquer pessoa com acesso à URL usa o sistema.
-- **Sem proteção CSRF** e exclusões via **GET** (sem confirmação).
-- **Escape de saída pendente**: a entrada é tratada com `htmlspecialchars`, mas as views ainda não escapam todos os dados na saída.
-- `app/Models/Exemplar.php` ainda imprime mensagens/códigos do banco diretamente na página (pendente de remoção).
-- **Servidor embutido do PHP** (`php -S`) é para desenvolvimento, não para produção.
-- **Sem paginação** nas listagens (locações limitadas a 100 registros na consulta).
-- **Sem testes automatizados** versionados no repositório.
-- **Sem soft delete**: exclusões removem dados definitivamente (e o histórico em cascata).
-- Tailwind via CDN (adequado para estudo, não para produção offline).
-- Timezone fixado em `America/Sao_Paulo` na imagem e no MySQL (`--default-time-zone=-03:00`).
-
----
-
-## 🗺 Roadmap
-
-- [ ] Escapar todas as saídas com `htmlspecialchars` nas views.
-- [ ] Remover `echo` de mensagens do banco em `Exemplar.php`.
-- [ ] CSRF + exclusões via `POST` com confirmação.
-- [ ] Autenticação e perfis (administrador/bibliotecário).
-- [ ] Paginação e ordenação nas listagens.
-- [ ] Soft delete (ou snapshot) para preservar histórico de locações.
-- [ ] Testes automatizados (unitários e de integração).
-- [ ] Substituir Tailwind CDN por build local.
-- [ ] Container de produção (Nginx/Apache + PHP-FPM).
 
 ---
 
